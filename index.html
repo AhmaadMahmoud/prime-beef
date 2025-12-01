@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <title>Prime Beef | لحمة طازة لحد باب بيتك</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --prime-red: #f97373;
+            --prime-red-strong: #ef4444;
+            --prime-gold: #fbbf24;
+            --prime-dark: #020617;
+            --prime-darker: #020314;
+            --prime-card: #020819;
+            --prime-card-soft: #020617;
+            --prime-muted: #9ca3af;
+            --prime-white: #f9fafb;
+            --radius-lg: 22px;
+            --radius-xl: 30px;
+            --shadow-soft: 0 22px 60px rgba(0,0,0,0.5);
+            --transition-fast: 0.22s cubic-bezier(.19,1,.22,1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Tajawal", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background:
+                radial-gradient(circle at top, #7f1d1d 0, #1e293b 35%, #020617 75%, #020314 100%);
+            color: var(--prime-white);
+            line-height: 1.7;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        /* ===== Layout & background glows ===== */
+        .page-overlay {
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-overlay::before,
+        .page-overlay::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.46;
+            z-index: -1;
+            animation: float-glow 18s ease-in-out infinite alternate;
+        }
+
+        .page-overlay::before {
+            width: 520px;
+            height: 520px;
+            background: radial-gradient(circle, rgba(239,68,68,0.7), transparent 70%);
+            top: -240px;
+            right: -140px;
+        }
+        .page-overlay::after {
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle, rgba(251,191,36,0.6), transparent 70%);
+            bottom: -220px;
+            left: -120px;
+            animation-delay: -7s;
+        }
+
+        @keyframes float-glow {
+            0%   { transform: translate3d(0,0,0) scale(1); }
+            100% { transform: translate3d(40px,-30px,0) scale(1.07); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1220px;
+            padding: 0 18px;
+            margin: 0 auto;
+        }
+
+        /* ===== Top bar ===== */
+        .top-bar {
+            font-size: 13px;
+            background: rgba(15,23,42,0.85);
+            backdrop-filter: blur(16px);
+            color: #e5e7eb;
+            border-bottom: 1px solid rgba(148,163,184,0.3);
+        }
+
+        .top-bar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            gap: 10px;
+        }
+
+        .top-bar span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(15,23,42,0.9);
+            font-size: 12px;
+            border: 1px solid rgba(148,163,184,0.4);
+        }
+
+        .pill-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: #22c55e;
+        }
+
+        /* ===== Header / Nav ===== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(18px);
+            background: linear-gradient(
+                to bottom,
+                rgba(15,23,42,0.98),
+                rgba(15,23,42,0.92)
+            );
+            border-bottom: 1px solid rgba(31,41,55,0.95);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            gap: 16px;
+        }
+
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-mark {
+            width: 42px;
+            height: 42px;
+            border-radius: 15px;
+            background: radial-gradient(circle at 20% 0, #fbbf24, #ef4444);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.6);
+            font-weight: 800;
+            font-size: 18px;
+            color: #111827;
+        }
+
+        .logo-text-main {
+            font-weight: 800;
+            font-size: 20px;
+            letter-spacing: 0.03em;
+            color: #f9fafb;
+        }
+
+        .logo-text-sub {
+            font-size: 11px;
+            color: #9ca3af;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #e5e7eb;
+        }
+
+        .nav-links a {
+            position: relative;
+            padding-bottom: 2px;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to left, var(--prime-gold), var(--prime-red-strong));
+            border-radius: 999px;
+            transition: width var(--transition-fast);
+        }
+
+        .nav-links a:hover::after {
+            width: 70%;
+        }
+
+        /* hamburger */
+        .nav-toggle {
+            display: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.7);
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            background: rgba(15,23,42,0.95);
+        }
+
+        .nav-toggle span,
+        .nav-toggle span::before,
+        .nav-toggle span::after {
+            content: "";
+            display: block;
+            width: 16px;
+            height: 2px;
+            border-radius: 999px;
+            background: #e5e7eb;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .nav-toggle span::before { transform: translateY(-5px); }
+        .nav-toggle span::after  { transform: translateY(5px); }
+
+        .nav-toggle.active span         { transform: rotate(45deg); }
+        .nav-toggle.active span::before { transform: rotate(-90deg) translateX(0); }
+        .nav-toggle.active span::after  { opacity: 0; }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+                        background var(--transition-fast), color var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--prime-gold), var(--prime-red-strong));
+            color: #111827;
+            box-shadow: 0 14px 30px rgba(239,68,68,0.5);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px) scale(1.03);
+            box-shadow: 0 22px 44px rgba(0,0,0,0.7);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid rgba(148,163,184,0.6);
+            color: #e5e7eb;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(15,23,42,0.9);
+        }
+
+        .cart-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: radial-gradient(circle at 0 0, rgba(248,250,252,0.12), rgba(15,23,42,0.96));
+            font-size: 13px;
+            border: 1px solid rgba(239,68,68,0.55);
+            color: #f9fafb;
+        }
+
+        .cart-count {
+            background: var(--prime-red-strong);
+            color: #f9fafb;
+            border-radius: 999px;
+            padding: 2px 7px;
+            font-size: 12px;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            position: relative;
+            padding: 42px 0 70px;
+            overflow: hidden;
+        }
+
+        /* صورة البانر اللي انت بعتها – غيّر الـ URL حسب مسار الصورة عندك */
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(to left, rgba(15,23,42,0.1), rgba(15,23,42,0.88) 46%, rgba(15,23,42,0.98)),
+                url("assets/img/hero/prime-beef-banner.jpg") center left / cover no-repeat;
+            z-index: -2;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 0 100%, rgba(248,113,113,0.12), transparent 70%);
+            z-index: -1;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+            gap: 26px;
+            align-items: center;
+        }
+
+        .hero-copy {
+            max-width: 520px;
+        }
+
+        .eyebrow {
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(15,23,42,0.9);
+            color: #fee2e2;
+            border: 1px solid rgba(248,250,252,0.18);
+            margin-bottom: 10px;
+        }
+
+        .eyebrow span {
+            background: var(--prime-red-strong);
+            color: #fefce8;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .hero-title-line1 {
+            font-size: 46px;
+            font-weight: 900;
+            color: #fefce8;
+            letter-spacing: 0.04em;
+        }
+
+        .hero-title-line2 {
+            font-size: 30px;
+            font-weight: 800;
+            margin-top: 4px;
+            color: #fecaca;
+        }
+
+        .hero-sub {
+            margin-top: 14px;
+            font-size: 15px;
+            max-width: 440px;
+            color: #e5e7eb;
+        }
+
+        .hero-badges {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .hero-badge {
+            font-size: 13px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(15,23,42,0.9);
+            border: 1px solid rgba(148,163,184,0.5);
+            color: #e5e7eb;
+        }
+
+        .hero-cta {
+            margin-top: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .hero-guarantee {
+            font-size: 13px;
+            color: #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero-guarantee-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: var(--prime-gold);
+        }
+
+        .hero-footer {
+            margin-top: 22px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            color: var(--prime-muted);
+        }
+
+        .hero-rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .star { color: #facc15; }
+
+        /* كارت على اليمين يعرض بوكس العيلة */
+        .hero-media {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .hero-card {
+            position: relative;
+            border-radius: var(--radius-xl);
+            background: radial-gradient(circle at top, rgba(15,23,42,0.2), rgba(15,23,42,0.95));
+            padding: 18px 18px 14px;
+            box-shadow: var(--shadow-soft);
+            width: 100%;
+            max-width: 360px;
+            overflow: hidden;
+            transform-origin: center;
+            animation: hero-card-float 7s ease-in-out infinite alternate;
+            border: 1px solid rgba(148,163,184,0.4);
+        }
+
+        @keyframes hero-card-float {
+            0%   { transform: translateY(4px) scale(1); }
+            100% { transform: translateY(-8px) scale(1.02); }
+        }
+
+        .hero-tag {
+            position: absolute;
+            top: 14px;
+            left: 18px;
+            background: rgba(248,250,252,0.1);
+            color: #fee2e2;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid rgba(248,250,252,0.18);
+        }
+
+        .hero-tag span {
+            background: var(--prime-red-strong);
+            color: #fefce8;
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .hero-illus-wrap {
+            position: relative;
+            padding-top: 12px;
+        }
+
+        .hero-box-img {
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid rgba(148,163,184,0.45);
+        }
+
+        .hero-box-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transform-origin: center;
+            transition: transform 0.5s ease-out;
+        }
+
+        .hero-card:hover .hero-box-img img {
+            transform: scale(1.04);
+        }
+
+        .hero-badge-floating {
+            margin-top: 10px;
+            background: rgba(15,23,42,0.9);
+            border-radius: 18px;
+            padding: 8px 12px;
+            font-size: 12px;
+            color: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border: 1px solid rgba(148,163,184,0.6);
+        }
+
+        .hero-badge-floating strong {
+            font-size: 14px;
+            color: #fefce8;
+        }
+
+        .hero-badge-floating small {
+            display: block;
+            font-size: 11px;
+            color: #9ca3af;
+        }
+
+        /* ===== Sections ===== */
+        section {
+            padding: 34px 0 60px;
+        }
+
+        .section-shell {
+            background: radial-gradient(circle at top left, rgba(15,23,42,0.92), rgba(2,6,23,0.98));
+            border-radius: 26px;
+            padding: 26px 20px 28px;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 26px 60px rgba(0,0,0,0.8);
+            border: 1px solid rgba(30,64,175,0.5);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #fee2e2;
+        }
+
+        .section-sub {
+            font-size: 13px;
+            color: var(--prime-muted);
+        }
+
+        .section-chip {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(15,23,42,0.8);
+            color: #e5e7eb;
+            border: 1px solid rgba(148,163,184,0.6);
+        }
+
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .feature-card {
+            background: var(--prime-card);
+            border-radius: var(--radius-lg);
+            padding: 14px 12px;
+            border: 1px solid rgba(51,65,85,0.9);
+            position: relative;
+            overflow: hidden;
+            min-height: 120px;
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+                        border-color var(--transition-fast), background var(--transition-fast);
+        }
+
+        .feature-card::after {
+            content: "";
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(248,113,113,0.25), transparent);
+            left: -20px;
+            bottom: -20px;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 22px 36px rgba(0,0,0,0.9);
+            border-color: rgba(248,113,113,0.9);
+            background: radial-gradient(circle at top left, #020617, #020617 40%, #111827 100%);
+        }
+
+        .feature-card:hover::after { opacity: 1; }
+
+        .feature-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 16px;
+            background: rgba(30,64,175,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            font-size: 20px;
+            color: #fee2e2;
+        }
+
+        .feature-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #f9fafb;
+        }
+
+        .feature-desc {
+            font-size: 13px;
+            color: #9ca3af;
+        }
+
+        /* Products */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .product-card {
+            background: radial-gradient(circle at 0 0, rgba(15,23,42,0.96), #020617);
+            border-radius: 24px;
+            padding: 12px 14px 14px;
+            color: #f9fafb;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(51,65,85,0.9);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.9);
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+                        border-color var(--transition-fast), background var(--transition-fast);
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 28px 60px rgba(0,0,0,1);
+            border-color: rgba(248,113,113,0.9);
+            background: radial-gradient(circle at 0 0, rgba(248,113,113,0.35), #020617);
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 10px;
+            left: 12px;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(15,23,42,0.9);
+            color: #fefce8;
+            border: 1px solid rgba(248,250,252,0.2);
+        }
+
+        .product-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .product-thumb {
+            width: 78px;
+            height: 78px;
+            border-radius: 18px;
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: 0 12px 26px rgba(0,0,0,0.85);
+        }
+
+        .product-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform-origin: center;
+            transition: transform 0.5s ease-out;
+        }
+
+        .product-card:hover .product-thumb img { transform: scale(1.08); }
+
+        .product-name {
+            font-weight: 800;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .product-meta {
+            font-size: 12px;
+            color: #cbd5f5;
+            margin-bottom: 6px;
+        }
+
+        .product-price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: 800;
+            color: #f97373;
+        }
+
+        .product-unit {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 6px;
+        }
+
+        .chip-soft {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(15,23,42,0.9);
+            color: #fbbf24;
+            border: 1px dashed rgba(234,179,8,0.7);
+        }
+
+        .btn-add {
+            border-radius: 999px;
+            padding: 6px 14px;
+            background: var(--prime-red-strong);
+            color: #fefce8;
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: background var(--transition-fast), transform var(--transition-fast),
+                        box-shadow var(--transition-fast);
+        }
+
+        .btn-add:hover {
+            background: #b91c1c;
+            box-shadow: 0 14px 30px rgba(248,113,113,0.7);
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        .btn-add.added {
+            background: #16a34a;
+        }
+
+        /* Why kids section */
+        .kids-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+            gap: 20px;
+            align-items: center;
+        }
+
+        .bullet-list {
+            list-style: none;
+            display: grid;
+            gap: 8px;
+        }
+
+        .bullet-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            color: #e5e7eb;
+        }
+
+        .bullet-icon { font-size: 18px; line-height: 1; }
+
+        .kids-note {
+            margin-top: 12px;
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .kids-card {
+            border-radius: 24px;
+            background: radial-gradient(circle at 20% 0, #fbbf24 0, #ef4444 45%, #450a0a 100%);
+            padding: 18px 16px;
+            box-shadow: var(--shadow-soft);
+            color: #fefce8;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kids-card h3 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .kids-card p { font-size: 13px; }
+
+        .kids-emoji {
+            position: absolute;
+            bottom: -6px;
+            left: 8px;
+            font-size: 80px;
+            opacity: 0.85;
+        }
+
+        /* Offers */
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .offer-card {
+            border-radius: 24px;
+            background: radial-gradient(circle at top, #f97373 0, #b91c1c 45%, #111827 100%);
+            padding: 16px 14px 14px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 22px 48px rgba(0,0,0,0.95);
+            color: #fef2f2;
+        }
+
+        .offer-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #fee2e2;
+            margin-bottom: 6px;
+        }
+
+        .offer-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #fefce8;
+            margin-bottom: 6px;
+        }
+
+        .offer-sub {
+            font-size: 13px;
+            margin-bottom: 10px;
+            color: #fee2e2;
+        }
+
+        .offer-tagline { font-size: 12px; color: #fef9c3; }
+
+        .offer-emoji {
+            position: absolute;
+            left: 12px;
+            bottom: 6px;
+            font-size: 64px;
+            opacity: 0.8;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+            gap: 20px;
+        }
+
+        .contact-info {
+            font-size: 14px;
+            color: #e5e7eb;
+        }
+
+        .contact-info-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .contact-form {
+            background: radial-gradient(circle at 0 0, rgba(30,64,175,0.35), #020617);
+            border-radius: 20px;
+            padding: 16px 14px;
+            border: 1px solid rgba(51,65,85,0.9);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.9);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        label {
+            font-size: 13px;
+            margin-bottom: 4px;
+            display: block;
+            color: #e5e7eb;
+        }
+
+        input, textarea {
+            width: 100%;
+            border-radius: 14px;
+            border: 1px solid rgba(30,64,175,0.7);
+            background: rgba(15,23,42,0.95);
+            color: #f9fafb;
+            padding: 8px 10px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease,
+                        background 0.18s ease, transform 0.18s ease;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: rgba(148,163,184,0.9);
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--prime-gold);
+            box-shadow: 0 0 0 1px rgba(251,191,36,0.8);
+            transform: translateY(-1px);
+            background: rgba(15,23,42,1);
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .contact-hint {
+            font-size: 11px;
+            color: #e5e7eb;
+            margin-top: 4px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid rgba(30,64,175,0.8);
+            padding: 14px 0 18px;
+            font-size: 12px;
+            color: #9ca3af;
+            background: rgba(15,23,42,0.98);
+            backdrop-filter: blur(12px);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a { opacity: 0.9; }
+
+        /* ===== Reveal on scroll ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.19,1,0.22,1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 992px) {
+            .hero-inner {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .hero-media { order: -1; margin-bottom: 18px; }
+
+            .features-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .offers-grid,
+            .contact-grid,
+            .kids-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+
+.gallery-section {
+    padding: 40px 0 60px;
+}
+.gallery-header {
+    text-align: center;
+    margin-bottom: 18px;
+}
+.gallery-header h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fee2e2;
+    margin-bottom: 6px;
+}
+.gallery-header p {
+    color: var(--prime-muted);
+    font-size: 13px;
+}
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+.gallery-item {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    background: radial-gradient(circle at 0 0, rgba(248,113,113,0.28), #020617);
+    border: 1px solid rgba(51,65,85,0.9);
+    box-shadow: 0 20px 46px rgba(0,0,0,0.8);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+.gallery-item:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 28px 60px rgba(0,0,0,1);
+    border-color: rgba(248,113,113,0.9);
+}
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: saturate(1.08);
+    transition: transform 0.7s ease;
+}
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+.gallery-caption {
+    position: absolute;
+    inset: auto 12px 12px 12px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: rgba(15,23,42,0.78);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(148,163,184,0.45);
+    color: #fefce8;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+}
+.gallery-caption span {
+    color: #e5e7eb;
+    font-size: 12px;
+    font-weight: 600;
+}
+@media (max-width: 1100px) {
+    .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+    .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+}
+
+/* Item container */
+.gallery-item {
+    background: #131214;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: transform .25s ease, box-shadow .3s ease;
+}
+
+/* Hover effect */
+.gallery-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.42);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+/* Image zoom */
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .gallery-grid {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+}
+
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                right: 0;
+                left: 0;
+                background: #020617;
+                padding: 10px 18px 16px;
+                flex-direction: column;
+                transform-origin: top;
+                transform: scaleY(0);
+                opacity: 0;
+                pointer-events: none;
+                border-bottom-left-radius: 18px;
+                border-bottom-right-radius: 18px;
+                box-shadow: 0 24px 50px rgba(0,0,0,0.9);
+            }
+
+            .nav-links.open {
+                transform: scaleY(1);
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .nav-toggle { display: inline-flex; }
+            .nav { position: relative; }
+
+            .hero-title-line1 { font-size: 34px; }
+            .hero-title-line2 { font-size: 22px; }
+
+            .products-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .features-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .section-shell {
+                padding: 22px 16px 22px;
+            }
+        }
+
+        /* ===== Product Gallery ===== */
+
+/* ==== Reviews Gallery (Images Only) ==== */
+.review-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.review-img {
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 14px 32px rgba(0,0,0,0.1);
+    border: 1px solid rgba(244,71,74,0.12);
+    transition: transform .25s ease, box-shadow .3s ease;
+    cursor: zoom-in;
+}
+
+.review-img:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 42px rgba(0,0,0,0.18);
+}
+
+.review-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+.review-img:hover img {
+    transform: scale(1.05);
+}
+
+/* responsive */
+@media (max-width: 992px) {
+    .review-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .review-gallery {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+}
+
+
+    </style>
+</head>
+<body>
+<div class="page-overlay">
+
+    <!-- ===== Top Bar ===== -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <span>🚚 شحن أول أوردر <strong>مجاناً</strong> داخل القاهرة والجيزة</span>
+            <span class="pill-badge">
+                <span class="pill-dot"></span>
+                خدمة عملاء 9 ص – 11 م
+            </span>
+        </div>
+    </div>
+
+    <!-- ===== Header / Nav ===== -->
+    <header>
+        <div class="container">
+            <div class="nav">
+                <div class="logo-wrap">
+                    <div class="logo-mark"><img src="img/2.jpg" alt=""></div>
+                    <div>
+                        <div class="logo-text-main">Prime Beef</div>
+                        <div class="logo-text-sub">لحمة برايم.. لأكل عيلة برايم</div>
+                    </div>
+                </div>
+
+                <nav class="nav-links" id="navLinks">
+                    <a href="#hero">الرئيسية</a>
+                    <a href="#products">منتجاتنا</a>
+                    <a href="#why">ليه برايم بيف؟</a>
+                    <a href="#offers">العروض</a>
+                    <a href="#contact">تواصل معنا</a>
+                </nav>
+
+                <div class="nav-actions">
+                    <div class="cart-pill">
+                        🛒
+                        <span>السلة</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                    <button class="btn btn-ghost" onclick="scrollToSection('products')">تصفح المنتجات</button>
+                    <button class="btn btn-primary" onclick="scrollToSection('hero')">اطلب الآن</button>
+                    <button class="nav-toggle" id="navToggle" aria-label="القائمة">
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== Hero ===== -->
+    <main>
+        <section id="hero" class="hero">
+            <div class="container">
+                <div class="hero-inner">
+                    <div class="hero-copy reveal">
+                        <div class="eyebrow">
+                            لحمة طازة معمولة لأولادك
+                            <span>ذبح يومي</span>
+                        </div>
+                        <div class="hero-title-line1">برايم بيف</div>
+                        <div class="hero-title-line2">أحسن ما في العجل… لحد باب بيتك</div>
+                        <p class="hero-sub">
+                            قطّعـات برايم مختارة بعناية، متغلفة ڤاكيوم، ومحفوظة على درجة التجميد المثالية
+                            عشان توصلك بنفس جودة الجزار الموثوق… وأحسن.
+                        </p>
+                        <div class="hero-badges">
+                            <div class="hero-badge">✔ ذبح لحوم معتمدة ومراقَبة صحياً</div>
+                            <div class="hero-badge">✔ تقطيع على مزاجك (شوربة / جريل / حوشى)</div>
+                            <div class="hero-badge">✔ شحن أول أوردر <strong>مجاناً</strong></div>
+                        </div>
+                        <div class="hero-cta">
+                            <button class="btn btn-primary" onclick="scrollToSection('products')">
+                                اطلب دلوقتي
+                                <span>⚡ خلال دقايق</span>
+                            </button>
+                            <button class="btn btn-ghost" onclick="scrollToSection('why')">
+                                ليه Prime Beef؟
+                            </button>
+                            <div class="hero-guarantee">
+                                <span class="hero-guarantee-dot"></span>
+                                لو اللحمة مش عجباك… فلوسك راجعة.
+                            </div>
+                        </div>
+                        <div class="hero-footer">
+                            <div class="hero-rating">
+                                <span class="star">★ ★ ★ ★ ★</span>
+                                <span>تقييم 4.9 من أكتر من 1000 عميل</span>
+                            </div>
+                            <div>⏱ توصيل في نفس اليوم داخل مناطق محددة</div>
+                        </div>
+                    </div>
+
+                    <div class="hero-media reveal">
+                        <div class="hero-card">
+                            <div class="hero-tag">
+                                شحن أول أوردر
+                                <span>مجاني</span>
+                            </div>
+                            <div class="hero-illus-wrap">
+                                <div class="hero-box-img">
+                                    <!-- هنا حط صورة بوكس / عرض أساسي (ممكن تكون كروب من نفس البانر أو صورة بوكس فعلي) -->
+                                    <img src="assets/img/hero/family-box.jpg" alt="Prime Family Box">
+                                </div>
+                                <div class="hero-badge-floating">
+                                    <div>
+                                        <strong>Prime Family Box</strong>
+                                        <small>٥ كيلو assorted cuts لعيلة من ٤–٥ أفراد</small>
+                                    </div>
+                                    <div style="font-weight:800; font-size:16px;">٧٩٩ ج.م</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Features ===== -->
+        <section class="reveal">
+            <div class="container">
+                <div class="section-shell">
+                    <div class="section-header">
+                        <div>
+                            <div class="section-title">
+                                مميزات Prime Beef
+                                <span>👌</span>
+                            </div>
+                            <div class="section-sub">
+                                من أول اختيار العجل لحد ما اللحمة تدخل فريزر بيتك… كل خطوة محسوبة.
+                            </div>
+                        </div>
+                        <div class="section-chip">
+                            ضمان استرجاع خلال 24 ساعة على جودة المنتج
+                        </div>
+                    </div>
+
+                    <div class="features-grid">
+                        <article class="feature-card">
+                            <div class="feature-icon">🥩</div>
+                            <div class="feature-title">قطع برايم متخصصة</div>
+                            <p class="feature-desc">
+                                تشكيلة Cuts مخصوصة لكل استخدام – طواجن، كباب حلة، شاورما، جريل،
+                                وحتى برجر بيتي بنسبة دهون مثالية.
+                            </p>
+                        </article>
+                        <article class="feature-card">
+                            <div class="feature-icon">🧼</div>
+                            <div class="feature-title">نظافة وتعقيم كامل</div>
+                            <p class="feature-desc">
+                                غرف تقطيع وتعبئة معتمدة، وطاقم مدرَّب على أعلى معايير الـ Hygiene
+                                علشان تطبخي وإنتي مطمنة.
+                            </p>
+                        </article>
+                        <article class="feature-card">
+                            <div class="feature-icon">🧊</div>
+                            <div class="feature-title">تغليف ڤاكيوم احترافي</div>
+                            <p class="feature-desc">
+                                كل كيس متغلف ڤاكيوم ومحافظ على العصارة… يطلع من الفريزر على الطهي مباشرة
+                                بدون فقد في الجودة أو الطعم.
+                            </p>
+                        </article>
+                        <article class="feature-card">
+                            <div class="feature-icon">⏰</div>
+                            <div class="feature-title">توصيل مرن وسريع</div>
+                            <p class="feature-desc">
+                                اختاري ميعاد التوصيل اللي يناسبك، مع متابعة لحظية لطلبك لحد ما يوصل لباب بيتك.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Products ===== -->
+        <section id="products" class="reveal">
+            <div class="container">
+                <div class="section-shell">
+                    <div class="section-header">
+                        <div>
+                            <div class="section-title">
+                                منتجاتنا المميزة
+                                <span>🥩</span>
+                            </div>
+                            <div class="section-sub">
+                                اختاري الكمية والاستخدام… وبرايم بيف يشيل هم الباقي.
+                            </div>
+                        </div>
+                        <div class="section-chip">
+                            الأسعار مثال – عدليها على حسب التسعير عندك
+                        </div>
+                    </div>
+
+                    <div class="products-grid" id="productGrid">
+                        <!-- Product 1 -->
+                        <article class="product-card" data-name="مكعبات برايم">
+                            <div class="product-tag">للطواجن والشوربة</div>
+                            <div class="product-top">
+                                <div class="product-thumb">
+                                    <!-- صورة مكعبات اللحمة -->
+                                    <img src="assets/img/products/cubes.jpg" alt="مكعبات برايم">
+                                </div>
+                                <div>
+                                    <div class="product-name">مكعبات برايم فخدة / وش الفخدة</div>
+                                    <div class="product-meta">قطع متساوية، نسبة دهون قليلة – مثالية للطواجن والشوربة.</div>
+                                    <div class="product-price-row">
+                                        <div class="product-price">٢٣٥</div>
+                                        <div class="product-unit">ج.م / كيلو</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-footer">
+                                <div class="chip-soft">حد أدنى للطلب: ١ كجم</div>
+                                <button class="btn-add">+ أضف للسلة</button>
+                            </div>
+                        </article>
+
+                        <!-- Product 2 -->
+                        <article class="product-card" data-name="شرائح جريل">
+                            <div class="product-tag">جريل &amp; ستيك</div>
+                            <div class="product-top">
+                                <div class="product-thumb">
+                                    <img src="assets/img/products/grill.jpg" alt="شرائح جريل">
+                                </div>
+                                <div>
+                                    <div class="product-name">شرائح أنتركوت / رييش جريل</div>
+                                    <div class="product-meta">مُتبّلة اختيارياً بخلطة برايم السرّية.</div>
+                                    <div class="product-price-row">
+                                        <div class="product-price">٣١٥</div>
+                                        <div class="product-unit">ج.م / كيلو</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-footer">
+                                <div class="chip-soft">وقت الطهي: ٨–١٢ دقيقة فقط</div>
+                                <button class="btn-add">+ أضف للسلة</button>
+                            </div>
+                        </article>
+
+                        <!-- Product 3 -->
+                        <article class="product-card" data-name="لحمة مفرومة برايم">
+                            <div class="product-tag">برجر &amp; كفتة</div>
+                            <div class="product-top">
+                                <div class="product-thumb">
+                                    <img src="assets/img/products/minced.jpg" alt="لحمة مفرومة برايم">
+                                </div>
+                                <div>
+                                    <div class="product-name">لحمة مفرومة برايم ٢٠٪ دهون</div>
+                                    <div class="product-meta">مثالية للبرجر، الكفتة، واللازانيا.</div>
+                                    <div class="product-price-row">
+                                        <div class="product-price">٢٢٩</div>
+                                        <div class="product-unit">ج.م / كيلو</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-footer">
+                                <div class="chip-soft">متاحة في أكياس ٥٠٠ جم و ١ كجم</div>
+                                <button class="btn-add">+ أضف للسلة</button>
+                            </div>
+                        </article>
+
+                        <!-- Product 4 -->
+                        <article class="product-card" data-name="Prime Family Box">
+                            <div class="product-tag">بوكس عائلي</div>
+                            <div class="product-top">
+                                <div class="product-thumb">
+                                    <img src="assets/img/products/family-box.jpg" alt="Prime Family Box">
+                                </div>
+                                <div>
+                                    <div class="product-name">Prime Family Box – بوكس العيلة</div>
+                                    <div class="product-meta">
+                                        تشكيلة من المكعبات، المفروم، وشرائح الجريل – بالوزن اللي يناسب أسبوع كامل.
+                                    </div>
+                                    <div class="product-price-row">
+                                        <div class="product-price">٧٩٩</div>
+                                        <div class="product-unit">ج.م / ٥ كجم</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-footer">
+                                <div class="chip-soft">شحن مجاني على البوكس ده</div>
+                                <button class="btn-add">+ أضف للسلة</button>
+                            </div>
+                        </article>
+
+                        <!-- Product 5 -->
+                        <article class="product-card" data-name="سجق بلدي">
+                            <div class="product-tag">جاهز على النار</div>
+                            <div class="product-top">
+                                <div class="product-thumb">
+                                    <img src="assets/img/products/sausage.jpg" alt="سجق بلدي">
+                                </div>
+                                <div>
+                                    <div class="product-name">سجق بلدي من لحمة برايم ١٠٠٪</div>
+                                    <div class="product-meta">متبّل ومُجهز… كل اللي عليك تحطيه على الطاسة.</div>
+                                    <div class="product-price-row">
+                                        <div class="product-price">٢٤٥</div>
+                                        <div class="product-unit">ج.م / كيلو</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-footer">
+                                <div class="chip-soft">بدون مواد حافظة</div>
+                                <button class="btn-add">+ أضف للسلة</button>
+                            </div>
+                        </article>
+
+                        <!-- Product 6 -->
+                        <article class="product-card" data-name="كبدة برايم">
+                            <div class="product-tag">فوائد للأطفال</div>
+                            <div class="product-top">
+                                <div class="product-thumb">
+                                    <img src="assets/img/products/liver.jpg" alt="كبدة برايم">
+                                </div>
+                                <div>
+                                    <div class="product-name">كبدة برايم عجل طازة</div>
+                                    <div class="product-meta">
+                                        غنية بالحديد وفيتامين B12 – مثالية لوجبات الأطفال.
+                                    </div>
+                                    <div class="product-price-row">
+                                        <div class="product-price">٢٣٩</div>
+                                        <div class="product-unit">ج.م / كيلو</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-footer">
+                                <div class="chip-soft">تُغسل فقط قبل الطهي – بدون نقع طويل</div>
+                                <button class="btn-add">+ أضف للسلة</button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Why kids eat meat ===== -->
+        <section id="why" class="reveal">
+            <div class="container">
+                <div class="section-shell">
+                    <div class="section-header">
+                        <div>
+                            <div class="section-title">
+                                ليه لازم طفلك ياكل لحمة؟
+                                <span>👶🥩</span>
+                            </div>
+                            <div class="section-sub">
+                                مع Prime Beef تقدري تقدمي لطفلك البروتين اللي محتاجه… بطعم هو يحبه وقلبك يطّمن.
+                            </div>
+                        </div>
+                        <div class="section-chip">نقدر نجهز لك وجبات Portion جاهزة للأطفال.</div>
+                    </div>
+
+                    <div class="kids-grid">
+                        <div>
+                            <ul class="bullet-list">
+                                <li>
+                                    <span class="bullet-icon">🧠</span>
+                                    <span>
+                                        <strong>تركيز أعلى وذاكرة أقوى</strong><br>
+                                        بروتين عالي الجودة مع أحماض أمينية أساسية تساعد على نمو المخ والجهاز العصبي.
+                                    </span>
+                                </li>
+                                <li>
+                                    <span class="bullet-icon">🩸</span>
+                                    <span>
+                                        <strong>وقاية من الأنيميا</strong><br>
+                                        اللحمة مصدر أساسي للحديد والزنك وفيتامين B12… عناصر صعب تعويضها من مصادر تانية.
+                                    </span>
+                                </li>
+                                <li>
+                                    <span class="bullet-icon">💪</span>
+                                    <span>
+                                        <strong>بناء عضلات وعظام سليمة</strong><br>
+                                        نسبة بروتين محسوبة لكل وجبة تساعد على نمو عضلي وعظمي سليم بدون تحميل زياد.
+                                    </span>
+                                </li>
+                                <li>
+                                    <span class="bullet-icon">🍽️</span>
+                                    <span>
+                                        <strong>وجبات متنوعة ومحببة</strong><br>
+                                        مفروم، برجر، كفتة، طواجن خفيفة – نساعدك بأفكار وصفات وبورتشن جاهز لكل أسبوع.
+                                    </span>
+                                </li>
+                            </ul>
+                            <p class="kids-note">
+                                * ننصح دايماً باستشارة طبيب الأطفال لتحديد الكمية المناسبة لعمر ووزن كل طفل.
+                            </p>
+                        </div>
+
+                        <div class="kids-card">
+                            <h3>برايم بيف وطفلك… صاحبة جديدة في المطبخ</h3>
+                            <p>
+                                تقدري تطلبي باكدج مخصوصة للأطفال بقطع صغيرة، قليلة الدهون، ومتقسمة في أكياس
+                                ٢٥٠–٣٠٠ جم. كل كيس لوجبة أو اتنين… من غير ما تفضلي تفكي وتجمّدي في اللحمة كتير.
+                            </p>
+                            <div class="kids-emoji">🐄</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+<section id="gallery" class="gallery-section reveal">
+    <div class="container">
+        <div class="gallery-header">
+            <h2>معرض المنتجات</h2>
+            <p>لقطات سريعة من تشكيلة Prime Beef المختارة بعناية.</p>
+        </div>
+
+        <div class="gallery-grid">
+            <figure class="gallery-item">
+                <img src="img/3.jpg" alt="Prime Ribeye">
+                <figcaption class="gallery-caption">
+                    Prime Ribeye
+                    <span>قطعة ريب آي فاخرة</span>
+                </figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+                <img src="img/4.jpg" alt="Striploin">
+                <figcaption class="gallery-caption">
+                    Striploin
+                    <span>ستريب لويـن متوازن</span>
+                </figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+                <img src="img/5.jpg" alt="Tenderloin">
+                <figcaption class="gallery-caption">
+                    Tenderloin
+                    <span>تندرلوين طري جداً</span>
+                </figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+                <img src="img/6.jpg" alt="Brisket">
+                <figcaption class="gallery-caption">
+                    Brisket
+                    <span>بريسكت مدخن غني</span>
+                </figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
+
+    </div>
+</section>
+
+        <!-- ===== Offers ===== -->
+        <section id="offers" class="reveal">
+            <div class="container">
+                <div class="section-shell">
+                    <div class="section-header">
+                        <div>
+                            <div class="section-title">
+                                عروض Prime Beef
+                                <span>🎉</span>
+                            </div>
+                            <div class="section-sub">
+                                استلهمنا البوسترات – رمضان، العيد، وشحن أول أوردر مجاني – وحولناهم لبكجات جاهزة.
+                            </div>
+                        </div>
+                        <div class="section-chip">الأسعار والعروض قابلة للتعديل حسب الموسم</div>
+                    </div>
+
+                    <div class="offers-grid">
+                        <!-- Free shipping -->
+                        <article class="offer-card">
+                            <div class="offer-label">أول مرة تطلبي؟</div>
+                            <div class="offer-title">شحن أول أوردر… مجاني!</div>
+                            <div class="offer-sub">
+                                أي طلب بقيمة ٤٠٠ ج.م أو أكثر داخل القاهرة والجيزة هيوصلك بدون مصاريف شحن.
+                            </div>
+                            <div class="offer-tagline">
+                                الكود: <strong>FIRST-PRIME</strong> – اكتبيه في خانة الملاحظات أو مع خدمة العملاء.
+                            </div>
+                            <div class="offer-emoji">🛵</div>
+                        </article>
+
+                        <!-- Ramadan offer -->
+                        <article class="offer-card">
+                            <div class="offer-label">رمضان كريم</div>
+                            <div class="offer-title">بوكس عزومة رمضان</div>
+                            <div class="offer-sub">
+                                باكدج ٧ كيلو (مكعبات + مفروم + شرائح جريل) تكفي من ٦–٨ أفراد في العزومة الكبيرة.
+                            </div>
+                            <div class="offer-tagline">
+                                حط هنا بوستر رمضان كـ background للكارت لو حابب توحّد شكل السوشيال مع الموقع.
+                            </div>
+                            <div class="offer-emoji">🕌</div>
+                        </article>
+
+                        <!-- Eid offer -->
+                        <article class="offer-card">
+                            <div class="offer-label">عيد فطر / أضحى</div>
+                            <div class="offer-title">عيدكم لحمة برايم</div>
+                            <div class="offer-sub">
+                                خصم ١٠٪ على كل طلبات الجريل والرييش في أول ٣ أيام عيد… مع مفاجأة حلو للأطفال.
+                            </div>
+                            <div class="offer-tagline">
+                                تقدر تستخدم بوستر العيد كصورة أساسية للكارد ده برضه.
+                            </div>
+                            <div class="offer-emoji">🎉</div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+<!-- ===== Reviews (Images Only) ===== -->
+<section id="reviews" class="reveal">
+    <div class="container">
+        <div class="section-shell">
+            <div class="section-header">
+                <div>
+                    <div class="section-title">
+                        ريفيوهات عملائنا
+                        <span>❤️</span>
+                    </div>
+                </div>
+                <div class="section-chip">تحديث أسبوعي لصور الريفيوز</div>
+            </div>
+
+            <div class="review-gallery">
+                <div class="review-img">
+                    <img src="img/review1.jpg" alt="Review 1">
+                </div>
+                <div class="review-img">
+                    <img src="img/review2.jpg" alt="Review 2">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+        <!-- ===== Contact / Order ===== -->
+        <section id="contact" class="reveal">
+            <div class="container">
+                <div class="section-shell">
+                    <div class="section-header">
+                        <div>
+                            <div class="section-title">
+                                اطلب واتواصل معنا
+                                <span>☎️</span>
+                            </div>
+                            <div class="section-sub">
+                                تقدري تطلبي دلوقتي من خلال الفورم، الواتساب، أو مكالمة تليفون… وإحنا نحدد معاكي أنسب ميعاد للتسليم.
+                            </div>
+                        </div>
+                        <div class="section-chip">
+                            متاحين يوميًا من ٩ صباحًا حتى ١١ مساءً
+                        </div>
+                    </div>
+
+                    <div class="contact-grid">
+                        <!-- Info -->
+                        <div class="contact-info">
+                            <p>📍 مناطق الخدمة الحالية: القاهرة – الجيزة (مناطق محددة، اسألي خدمة العملاء للتفاصيل).</p>
+
+                            <div class="contact-info-row">
+                                <span>📞</span>
+                                <span>اتصلي بنا: <strong>0100 000 0000</strong></span>
+                            </div>
+                            <div class="contact-info-row">
+                                <span>💬</span>
+                                <span>
+                                    واتساب:
+                                    <a href="https://wa.me/201000000000" target="_blank" rel="noopener">
+                                        0100 000 0000
+                                    </a>
+                                </span>
+                            </div>
+                            <div class="contact-info-row">
+                                <span>📧</span>
+                                <span>البريد: <a href="mailto:order@primebeef.eg">order@primebeef.eg</a></span>
+                            </div>
+
+                            <p style="margin-top:14px;">
+                                تقدري برضه تبعتي Screenshot للبوست أو العرض اللي عجبك على الواتساب،
+                                وفريق المبيعات يرد عليكي بتفاصيل الكميات والسعر النهائي.
+                            </p>
+                        </div>
+
+                        <!-- Form -->
+                        <form class="contact-form" id="contactForm">
+                            <div class="form-row">
+                                <div>
+                                    <label for="name">الاسم الكامل</label>
+                                    <input id="name" name="name" type="text" placeholder="مثال: آية محمد" required />
+                                </div>
+                                <div>
+                                    <label for="phone">رقم الموبايل</label>
+                                    <input id="phone" name="phone" type="tel" placeholder="0100 000 0000" required />
+                                </div>
+                            </div>
+
+                            <div class="form-row" style="margin-top:10px;">
+                                <div>
+                                    <label for="area">المنطقة / الحي</label>
+                                    <input id="area" name="area" type="text" placeholder="مثال: التجمع الخامس – أكتوبر – المعادي" />
+                                </div>
+                                <div>
+                                    <label for="preferredTime">ميعاد التوصيل المفضل</label>
+                                    <input id="preferredTime" name="preferredTime" type="text" placeholder="صباحي / مسائي – أو ساعة تقريبية" />
+                                </div>
+                            </div>
+
+                            <div style="margin-top:10px;">
+                                <label for="message">تفاصيل الطلب</label>
+                                <textarea id="message" name="message" placeholder="مثال: ٢ كيلو مفروم – ٢ كيلو مكعبات – ١ بوكس Prime Family Box"></textarea>
+                                <div class="contact-hint">
+                                    بعد ما تبعتي الطلب، فريق خدمة العملاء هيتواصل معاكي على واتساب أو مكالمة لتأكيد الكمية والسعر.
+                                </div>
+                            </div>
+
+                            <div style="margin-top:14px; display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+                                <button type="button" class="btn btn-ghost" onclick="scrollToSection('products')">
+                                    شوف المنتجات تاني
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    إرسال الطلب المبدئي
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-inner">
+                <div>
+                    © <span id="year"></span> Prime Beef – جميع الحقوق محفوظة. لحمة برايم… لعيلة برايم.
+                </div>
+                <div class="footer-links">
+                    <a href="#hero">الرئيسية</a>
+                    <a href="#products">منتجاتنا</a>
+                    <a href="#offers">العروض</a>
+                    <a href="#contact">تواصل معنا</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</div> <!-- /page-overlay -->
+
+<!-- ===== Scripts ===== -->
+<script>
+    // سنة الفوتر
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // فتح/غلق المينيو في الموبايل
+    const navToggle = document.getElementById('navToggle');
+    const navLinks  = document.getElementById('navLinks');
+
+    if (navToggle) {
+        navToggle.addEventListener('click', function () {
+            navToggle.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+    }
+
+    // سكرول ناعم لأقسام الصفحة
+    function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    // سلة بسيطة (فرونت إند بس)
+    let cartCount = 0;
+    const cartCountEl = document.getElementById('cartCount');
+
+    function updateCartCount() {
+        if (cartCountEl) {
+            cartCountEl.textContent = cartCount;
+        }
+    }
+
+    document.querySelectorAll('.btn-add').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            cartCount++;
+            updateCartCount();
+
+            btn.classList.add('added');
+            btn.textContent = '✔ تمت الإضافة';
+            setTimeout(() => {
+                btn.classList.remove('added');
+                btn.textContent = '+ أضف للسلة';
+            }, 1400);
+        });
+    });
+
+    // فورم التواصل – رسالة بسيطة
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('شكراً ليكي! استلمنا طلبك، وفريق Prime Beef هيتواصل معاكي خلال دقائق لتأكيد التفاصيل.');
+            contactForm.reset();
+        });
+    }
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.2 });
+
+    revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
